@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Layout draft k36: a course page | The Industrial Scribe</title>
+  <link rel="icon" href="assets/favicon-32.png">
+  <style>
+    :root { --tx:#171717; --mu:#737373; --ln:#e5e5e5; --bx:#f2f2f2; --teal:#027d88; --teal2:#026670; --act:#ff1b17; --hd:#000; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-padding-top:130px; }
+    body { font-family:-apple-system, system-ui, "Helvetica Neue", "Segoe UI", Arial, sans-serif; font-size:16px; line-height:24px; color:var(--tx); background:#fff; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; } img { display:block; } ul { list-style:none; }
+    .w { max-width:1180px; margin:0 auto; padding:0 0; }
+    @media (max-width:1220px) { .w { padding:0 20px; } }
+
+    /* header: black, 56 high */
+    .hd { background:var(--hd); color:#fff; height:56px; }
+    .hd .w { height:56px; display:flex; align-items:center; gap:36px; }
+    .lg { display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-weight:700; font-size:18px; letter-spacing:-.01em; white-space:nowrap; }
+    .lg img { width:32px; height:32px; border-radius:50%; }
+    .nv { display:flex; gap:28px; font-size:15px; } .nv a { text-decoration:none; color:#fff; }
+    .nv a:hover { color:#d4d4d4; }
+    .hd .rt { margin-left:auto; display:flex; align-items:center; gap:22px; font-size:15px; } .hd .rt a { text-decoration:none; }
+    .hd .rt img { width:36px; height:36px; border-radius:50%; background:#F8BD21; }
+
+    /* breadcrumb, 50 high with a line */
+    .bc { border-bottom:1px solid var(--ln); }
+    .bc .w { height:49px; display:flex; align-items:center; gap:10px; font-size:14px; color:var(--mu); }
+    .bc a { text-decoration:none; color:var(--tx); } .bc .sep { color:#a3a3a3; }
+    .bc .home { width:14px; height:14px; border-radius:50%; background:var(--act); }
+
+    /* two columns: 747 + gap + 393 card */
+    .cols { display:grid; grid-template-columns:747px 393px; gap:0 40px; padding-top:32px; }
+    .mn { min-width:0; }
+    .pill { display:inline-block; background:#ffd60a; color:#171717; font-size:13px; font-weight:700; line-height:18px; padding:3px 10px; border-radius:999px; letter-spacing:.01em; margin-bottom:12px; }
+    h1 { font-size:30px; font-weight:500; line-height:38.7px; margin-bottom:10px; }
+    .by { font-size:15px; line-height:22px; margin-bottom:22px; } .by b { font-weight:500; }
+    .tabs { display:flex; gap:24px; border-bottom:1px solid #d4d4d4; margin-bottom:32px; }
+    .tabs a { font-size:15px; line-height:22px; padding:0 0 9px; text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; color:var(--tx); }
+    .tabs a.on { border-bottom-color:var(--tx); }
+    .tr { position:relative; aspect-ratio:16/9; border-radius:8px; overflow:hidden; background:#111; cursor:pointer; }
+    .tr img { width:100%; height:100%; object-fit:cover; }
+    .tr .pl { width:64px; height:64px; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
+    .tr .pl svg { width:26px; height:26px; }
+    .tr .note { position:absolute; left:12px; bottom:12px; background:rgba(0,0,0,.65); color:#fff; font-size:12px; line-height:16px; padding:4px 8px; border-radius:4px; }
+    .pl { display:grid; place-items:center; border-radius:50%; background:rgba(23,23,23,.62); color:#fff; transition:background .2s, transform .2s; }
+    .tr:hover .pl { background:rgba(23,23,23,.82); }
+    .info { background:var(--bx); border-radius:6px; padding:16px 18px; margin:28px 0 36px; font-size:13px; line-height:19px; display:grid; gap:10px; }
+    .info .r { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; } .info span { display:inline-flex; align-items:center; gap:7px; }
+    .info svg { flex:none; } .info .lv { color:#e8a100; font-weight:500; }
+    h2 { font-size:22px; font-weight:500; line-height:28px; margin:0 0 14px; }
+    h2.lead { margin-bottom:28px; }
+    .mn p { font-size:15px; line-height:22.5px; margin-bottom:22px; }
+    section { margin-bottom:48px; }
+    .sub { font-size:13px !important; line-height:19px !important; margin:-6px 0 18px !important; }
+    .lg2 { display:grid; grid-template-columns:1fr 1fr; gap:26px 33px; }
+    .lc .lt { position:relative; display:block; aspect-ratio:16/9; border-radius:4px; overflow:hidden; background:#F8BD21; margin-bottom:10px; cursor:pointer; }
+    .lc .lt img { width:100%; height:100%; object-fit:cover; transition:transform .35s ease; }
+    .lc:hover .lt img { transform:scale(1.04); }
+    .lc .pl { position:absolute; left:50%; top:50%; width:46px; height:46px; transform:translate(-50%,-50%); background:#fff; color:#171717; }
+    .lc b { display:block; font-size:15px; font-weight:500; line-height:22px; }
+    .lc .ld { display:flex; align-items:center; gap:5px; font-size:13px; line-height:19px; color:var(--mu); margin-top:2px; }
+    .lg2.cut .more { display:none; }
+    .va { display:inline-block; margin-top:26px; font-size:16px; background:none; border:0; border-bottom:1px solid var(--tx); cursor:pointer; color:var(--tx); font-family:inherit; line-height:19px; padding:0; }
+    .strip { display:grid; grid-template-columns:repeat(4,1fr); border-radius:6px; overflow:hidden; margin-top:4px; }
+    .strip img { width:100%; aspect-ratio:1/1; object-fit:cover; }
+    .sp4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .sp4 span { aspect-ratio:1/1; border-radius:6px; background:var(--bx); border:1px dashed #cfcfcf; }
+    .empty { font-size:13px; line-height:19px; color:var(--mu); margin-top:12px; }
+    .wide { border-radius:6px; width:100%; aspect-ratio:16/8; object-fit:cover; background:#F8BD21; }
+    .rv { background:var(--bx); border-radius:6px; padding:26px; text-align:center; font-size:15px; line-height:22px; color:var(--mu); }
+    .tc { display:flex; gap:22px; margin-bottom:22px; align-items:flex-start; }
+    .tc img { width:180px; height:180px; object-fit:cover; border-radius:4px; background:#F8BD21; flex:none; }
+    .tc h3 { font-size:26px; font-weight:500; line-height:32px; margin:8px 0 8px; }
+    .tg { display:inline-block; font-size:11px; font-weight:700; line-height:15px; letter-spacing:.03em; color:#fff; background:var(--teal); border-radius:999px; padding:3px 9px; }
+    .tc .rl { font-size:13px; color:var(--mu); margin:6px 0 12px; }
+    .fl { display:inline-flex; align-items:center; gap:6px; font-size:13px; line-height:18px; border:1px solid #a3a3a3; border-radius:999px; padding:4px 12px; text-decoration:none; }
+    .ur { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:20px 0; border-bottom:1px solid var(--ln); }
+    .ur:first-child { padding-top:6px; }
+    .ul { display:flex; align-items:flex-start; gap:14px; font-size:13px; line-height:19px; } .ul b { font-weight:500; padding-top:7px; }
+    .uc { flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#ececec; color:#525252; font-size:11px; font-weight:600; }
+    .ur ul { display:grid; gap:10px; font-size:13px; line-height:19px; color:#404040; } .ur li { display:flex; align-items:center; gap:9px; } .ur li svg { color:#737373; flex:none; }
+    .exg { display:grid; grid-template-columns:1fr 1fr; gap:34px 36px; margin-top:22px; }
+    .ex { display:flex; gap:20px; } .ex svg { flex:none; fill:none; stroke:#9a9a9a; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+    .ex b { display:block; font-size:16px; font-weight:500; line-height:22px; margin-bottom:6px; } .ex p { font-size:13px !important; line-height:19px !important; margin:0 !important; color:#404040; }
+    .fq { border-bottom:1px solid var(--ln); }
+    .fq summary { list-style:none; display:flex; justify-content:space-between; gap:20px; align-items:center; font-size:16px; line-height:24px; padding:18px 0; cursor:pointer; }
+    .fq summary::-webkit-details-marker { display:none; } .fq summary svg { flex:none; transition:transform .2s; } .fq[open] summary svg { transform:rotate(180deg); }
+    .fq p { font-size:15px !important; margin:-4px 0 18px !important; color:#404040; }
+    .cert { display:inline-block; font-size:16px; border-bottom:1px solid var(--tx); padding-bottom:4px; margin:6px 0 30px; }
+    .k { font-size:11px; line-height:16px; text-transform:uppercase; letter-spacing:.03em; margin:0 0 8px; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+    .tags span { font-size:10px; line-height:14px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:#525252; background:#ececec; border-radius:999px; padding:4px 9px; }
+
+    /* the buy card: 393 wide, 40 padding; a floating card once you scroll */
+    .sd { position:relative; }
+    .cd { position:sticky; top:12px; background:#fff; border-radius:16px; padding:0 40px 32px; transition:box-shadow .25s ease, padding .25s ease; z-index:30; }
+    .cd.up { box-shadow:0 4px 30px rgba(0,0,0,.12), 0 1px 3px rgba(0,0,0,.06); padding-top:32px; }
+    .kp { font-size:13px; line-height:19px; margin:0 0 14px; }
+    .pr { font-size:30px; font-weight:500; line-height:36px; }
+    .pn { font-size:13px; line-height:19px; color:var(--mu); margin:2px 0 14px; }
+    .buy { width:100%; height:48px; display:flex; align-items:center; justify-content:center; gap:9px; background:var(--teal); color:#fff; border:0; border-radius:4px; font:600 18px/26px -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; cursor:pointer; transition:background .15s; }
+    .buy:hover { background:var(--teal2); } .buy:active { transform:scale(.99); }
+    .fine { font-size:12px; line-height:17px; color:var(--mu); text-align:center; margin:10px 0 0; }
+    .cd hr { border:0; border-top:1px solid var(--ln); margin:24px 0 22px; }
+    .cs2 { font-size:11px; line-height:16px; text-transform:uppercase; letter-spacing:.03em; margin-bottom:10px; }
+    .cs3 { font-size:11px; line-height:16px; text-transform:uppercase; letter-spacing:.03em; margin-bottom:10px; color:var(--tx); }
+    .sm li { display:flex; align-items:center; gap:14px; font-size:15px; line-height:22px; padding:5px 0; }
+    .sm .ux { margin-left:auto; color:#c4c4c4; }
+    .tm { display:flex; align-items:center; gap:12px; font-size:13px; line-height:18px; }
+    .tm img { width:40px; height:40px; border-radius:50%; background:#F8BD21; margin-left:auto; object-fit:cover; }
+    .tm b { font-weight:500; }
+
+    /* the dark bar on scroll */
+    .bar { position:fixed; left:0; right:0; top:0; height:115px; background:rgba(23,23,23,.92); color:#fff; z-index:20; transform:translateY(-100%); transition:transform .3s ease; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+    .bar.on { transform:none; }
+    .bar .w { height:115px; display:flex; align-items:center; gap:22px; }
+    .bar img { width:205px; height:115px; object-fit:cover; }
+    .bar .bt { font-size:22px; font-weight:500; line-height:28px; } .bar .bb { font-size:13px; line-height:19px; color:#e5e5e5; margin-top:2px; } .bar .bn { font-size:13px; line-height:19px; color:#d4d4d4; margin-top:6px; }
+    .bar .bl { min-width:0; max-width:520px; }
+
+    /* grey band with cards */
+    .band { background:#f5f5f5; padding:48px 0 56px; margin-top:24px; }
+    .band h2 { margin-bottom:24px; }
+    .cg4 { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .cc { display:block; background:#fff; border-radius:8px; overflow:hidden; text-decoration:none; box-shadow:0 1px 2px rgba(0,0,0,.06); transition:box-shadow .2s, transform .2s; }
+    .cc:hover { box-shadow:0 8px 24px rgba(0,0,0,.12); transform:translateY(-2px); }
+    .ci { position:relative; display:block; aspect-ratio:16/9; background:#F8BD21; overflow:hidden; }
+    .ci img { width:100%; height:100%; object-fit:cover; }
+    .ci .cs { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; padding:16px 10px 6px; font-size:12px; line-height:16px; color:#fff; background:linear-gradient(transparent, rgba(0,0,0,.6)); } .ci i { font-style:normal; }
+    .cc b { display:block; font-size:15px; font-weight:600; line-height:20px; padding:12px 12px 4px; min-height:56px; }
+    .cc .cb { display:block; font-size:13px; line-height:18px; color:var(--mu); padding:0 12px; }
+    .cc .cg { display:block; margin:12px; height:40px; line-height:38px; text-align:center; border:1px solid var(--act); color:var(--act); border-radius:4px; font-size:15px; font-weight:500; }
+
+    .ft { background:#171717; color:#d4d4d4; font-size:13px; line-height:20px; padding:40px 0; }
+    .ft .w { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; } .ft a { text-decoration:none; color:#fff; margin-right:18px; }
+
+    .toast { position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); opacity:0; background:#171717; color:#fff; font-size:14px; line-height:20px; padding:12px 18px; border-radius:6px; z-index:90; transition:opacity .25s, transform .25s; pointer-events:none; max-width:calc(100% - 32px); text-align:center; }
+    .toast.on { opacity:1; transform:translate(-50%,0); }
+    .dock { display:none; }
+
+    @media (max-width:1220px) { .cols { grid-template-columns:minmax(0,1fr) 340px; gap:0 32px; } .cd { padding:0 28px 28px; } .cd.up { padding-top:28px; } }
+    @media (max-width:960px) {
+      .cols { grid-template-columns:1fr; } .sd { order:2; } .cd { position:static; box-shadow:none !important; padding:0 0 8px !important; }
+      .cd .buy { display:none; } .bar { display:none; } .nv { display:none; }
+      .dock { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:40; background:#fff; border-top:1px solid var(--ln); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); align-items:center; gap:14px; box-shadow:0 -4px 20px rgba(0,0,0,.08); }
+      .dock .pr { font-size:20px; line-height:24px; } .dock small { display:block; font-size:12px; color:var(--mu); line-height:16px; } .dock .buy { flex:1; height:44px; font-size:16px; }
+      body { padding-bottom:76px; } .cg4 { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:640px) {
+      .hd .w { gap:14px; } .lg span { font-size:16px; } .hd .rt a.t { display:none; }
+      h1 { font-size:24px; line-height:30px; } .lg2, .ur, .exg { grid-template-columns:1fr; } .ur { gap:12px; }
+      .tc { flex-direction:column; } .tc img { width:120px; height:120px; } .sp4, .strip { grid-template-columns:1fr 1fr; } .cg4 { grid-template-columns:1fr; }
+      .bc .w { font-size:13px; overflow:hidden; white-space:nowrap; } .bc .cur { overflow:hidden; text-overflow:ellipsis; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="hd"><div class="w">
+    <a class="lg" href="index.html"><img src="assets/ah-hock-mark.jpg" alt=""><span>The Industrial Scribe</span></a>
+    <nav class="nv"><a href="index.html#solutions">Solutions</a><a href="lessons.html">Lessons</a><a href="index.html#studies">Case studies</a></nav>
+    <div class="rt"><a class="t" href="about.html">Meet Ah Hock</a><img src="assets/ah-hock-mark.jpg" alt=""></div>
+  </div></header>
+
+  <div class="bc"><div class="w"><span class="home" aria-hidden="true"></span><span class="sep">›</span><a href="lessons.html">Courses</a><span class="sep">›</span><span class="cur">See the Waste in a Factory Office</span></div></div>
+
+  <div class="bar" id="bar" aria-hidden="true"><div class="w">
+    <img src="course/trailer.jpg" alt="">
+    <div class="bl"><div class="bt">See the Waste in a Factory Office</div><div class="bb">A course by Ah Hock</div><div class="bn">14 lessons · 54m · example course</div></div>
+  </div></div>
+
+  <div class="w cols">
+    <main class="mn">
+      <span class="pill">LAYOUT DRAFT · EXAMPLES ONLY</span>
+      <h1>See the Waste in a Factory Office</h1>
+      <p class="by">A course by <b>Ah Hock</b>, Factory office worker</p>
+      <nav class="tabs" id="tabs"><a href="#information" class="on">Information</a><a href="#content">Content</a><a href="#project">Projects</a></nav>
+
+      <div class="tr" id="information" role="button" tabindex="0" aria-label="Play the trailer">
+        <img src="course/trailer.jpg" alt="Ah Hock in a meeting at the office">
+        <span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+        <span class="note">Example picture. The trailer is not made yet.</span>
+      </div>
+
+      <div class="info">
+        <div class="r"><span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="1.2"/></svg>14 lessons (54m)</span><span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2h6l3 3v9H4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>1 project to make</span><span>No ratings or student numbers yet. This course is not out.</span></div>
+        <div class="r"><span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13V9M8 13V6M13 13V3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Level: <span class="lv">Beginner</span></span></div>
+        <div class="r"><span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 6v4h2.5L9 13V3L5.5 6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Audio: English</span></div>
+        <div class="r"><span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4 9.5h3M9 9.5h3" stroke="currentColor" stroke-width="1.2"/></svg>Words on screen: English</span></div>
+      </div>
+
+      <section>
+        <h2 class="lead">Learn to see where the time goes in a factory office, before anyone buys a machine or an AI</h2>
+        <p>Most of the time in a factory office goes to waiting, searching and work nobody asked for. Nobody sees it, because it looks like being busy. In this course, Ah Hock shows you how to see it, count it and write it down on one page.</p>
+        <p>You practise on a made-up factory, so you can learn before you start a job. At the end you draw your own waste map: one page that shows where the hours go and what to cut first.</p>
+      </section>
+
+      <section id="content">
+        <h2>What will you learn in this online course?</h2>
+        <p class="sub">14 lessons · every one 3 to 5 minutes · example lessons</p>
+        <ul class="lg2 cut" id="lessons">
+        <li class="lc">
+          <span class="lt"><img src="course/still-office.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>Meet Ah Hock and the practice factory</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 3 minutes, 5 seconds</span>
+        </li>
+        <li class="lc">
+          <span class="lt"><img src="assets/obj-3d-doc-wastemap.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>What a waste map is</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 3 minutes, 40 seconds</span>
+        </li>
+        <li class="lc">
+          <span class="lt"><img src="course/still-meeting.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>Go and see: watch one hour of real work</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 4 minutes, 15 seconds</span>
+        </li>
+        <li class="lc">
+          <span class="lt"><img src="assets/ahhock-3d-point.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>The eight wastes, one by one</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 4 minutes, 50 seconds</span>
+        </li>
+        <li class="lc">
+          <span class="lt"><img src="course/still-face.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>Waiting: the waste that hides</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 3 minutes, 20 seconds</span>
+        </li>
+        <li class="lc">
+          <span class="lt"><img src="course/still-slide.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>Work nobody asked for</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 3 minutes, 35 seconds</span>
+        </li>
+        <li class="lc more">
+          <span class="lt"><img src="assets/obj-3d-doc-sop.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>Write down what you do in one week</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 4 minutes, 5 seconds</span>
+        </li>
+        <li class="lc more">
+          <span class="lt"><img src="assets/obj-3d-doc-dashboard.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>Turn it into hours a month</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 4 minutes, 30 seconds</span>
+        </li>
+        <li class="lc more">
+          <span class="lt"><img src="course/still-sincewhen.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>Find the biggest three</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 3 minutes, 15 seconds</span>
+        </li>
+        <li class="lc more">
+          <span class="lt"><img src="assets/ahhock-3d-shrug.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>Ask why, five times</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 4 minutes, 40 seconds</span>
+        </li>
+        <li class="lc more">
+          <span class="lt"><img src="assets/ahhock-3d-desk.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>Draw your waste map</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 4 minutes, 55 seconds</span>
+        </li>
+        <li class="lc more">
+          <span class="lt"><img src="course/still-press.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>Cut before you automate</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 3 minutes, 50 seconds</span>
+        </li>
+        <li class="lc more">
+          <span class="lt"><img src="assets/obj-3d-doc-deck.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>Show it to one person</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 3 minutes, 25 seconds</span>
+        </li>
+        <li class="lc more">
+          <span class="lt"><img src="assets/ahhock-3d-smile.jpg" alt="" loading="lazy" width="357" height="201"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <b>What to do next</b>
+          <span class="ld"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> 3 minutes, 0 seconds</span>
+        </li>
+        </ul>
+        <button class="va" id="va" type="button" aria-controls="lessons" aria-expanded="false">View all lessons ↓</button>
+      </section>
+
+      <section>
+        <h2>What's included in this course?</h2>
+        <p>Meet Ah Hock and the made-up factory you will practise on. See what a waste map is and what yours will look like at the end.</p>
+        <p>Learn to look before you change anything. Watch one hour of real work, meet the eight wastes one by one, and find the two that hide best: waiting, and work nobody asked for.</p>
+        <p>Write down what you really do in one week, turn it into hours a month, find the biggest three, and ask why until you reach something a person can change.</p>
+        <p>Draw your own waste map on one page, decide what to cut before you automate anything, and show it to one person.</p>
+      </section>
+
+      <section id="project">
+        <h2>What is this course's project?</h2>
+        <p>Draw your own waste map: one page that shows the eight wastes in your week, the hours each one costs, and the first thing to cut.</p>
+        <div class="strip"><img src="assets/obj-3d-doc-wastemap.jpg" alt=""><img src="assets/ahhock-3d-desk.jpg" alt=""><img src="assets/obj-3d-doc-dashboard.jpg" alt=""><img src="assets/ahhock-3d-point.jpg" alt=""></div>
+      </section>
+
+      <section>
+        <h2>Projects by course students</h2>
+        <div class="sp4"><span></span><span></span><span></span><span></span></div>
+        <p class="empty">No student projects yet. They show here when real students share theirs.</p>
+      </section>
+
+      <section>
+        <h2>Who is this online course for?</h2>
+        <p>Fresh graduates and people changing career who want to work in a factory office, and anyone already in one who feels busy all day but cannot say where the time went.</p>
+      </section>
+
+      <section>
+        <h2>Requirements and materials</h2>
+        <p>You do not need to know lean, or anything about factories. You need a pen, a few sheets of paper, and about one hour a week.</p>
+        <p>For the project, a spreadsheet helps, but paper works too.</p>
+        <img class="wide" src="course/still-office.jpg" alt="Ah Hock's office" loading="lazy">
+      </section>
+
+      <section>
+        <h2>Reviews</h2>
+        <div class="rv">No reviews yet. Reviews show here only when real students write them.</div>
+      </section>
+
+      <section>
+        <div class="tc"><img src="assets/ahhock-3d-smile.jpg" alt="Ah Hock">
+          <div><h3>Ah Hock</h3><span class="tg">TEACHER</span><p class="rl">Factory office worker</p><a class="fl" href="https://www.instagram.com/the.industrial.scribe/" target="_blank" rel="noopener">Instagram</a> <a class="fl" href="about.html">Meet Ah Hock</a></div>
+        </div>
+        <p>Ah Hock works in the office of a real factory in Malaysia, in the semiconductor industry. Ah Hock is not his real name. He is an office worker, not an engineer.</p>
+        <p>He makes his lessons and tools from what the people next to him need, and only teaches what he has used on real work.</p>
+      </section>
+
+      <section>
+        <h2>Content</h2>
+        <div class="ut">
+        <div class="ur">
+          <div class="ul"><span class="uc">U1</span><b>Start here</b></div>
+          <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Meet Ah Hock and the practice factory</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>What a waste map is</li></ul>
+        </div>
+        <div class="ur">
+          <div class="ul"><span class="uc">U2</span><b>See</b></div>
+          <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Go and see: watch one hour of real work</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>The eight wastes, one by one</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Waiting: the waste that hides</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Work nobody asked for</li></ul>
+        </div>
+        <div class="ur">
+          <div class="ul"><span class="uc">U3</span><b>Count</b></div>
+          <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Write down what you do in one week</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Turn it into hours a month</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Find the biggest three</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Ask why, five times</li></ul>
+        </div>
+        <div class="ur">
+          <div class="ul"><span class="uc">U4</span><b>Your project</b></div>
+          <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Draw your waste map</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Cut before you automate</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Show it to one person</li><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>What to do next</li></ul>
+        </div>
+        <div class="ur">
+          <div class="ul"><span class="uc">FP</span><b>Final project</b></div>
+          <ul><li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 7l4-2.2v6.4l-4-2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>See the Waste in a Factory Office</li></ul>
+        </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>What to expect from an Ah Hock course</h2>
+        <div class="exg">
+          <div class="ex"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="13" /><path d="M20 12v8l5 3" /></svg><div><b>Learn at your own pace</b><p>Watch when you have ten minutes. Every lesson is three to five minutes long.</p></div></div>
+          <div class="ex"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M7 31V18l7 4v-4l7 4v-4l7 4V9h5v22z" /><path d="M7 31h26" /></svg><div><b>From inside a real factory office</b><p>Written by someone who still works in one, for the work you really do.</p></div></div>
+          <div class="ex"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M12 7h12l6 6v20H12z" /><path d="M24 7v6h6M16 19h10M16 24h10M16 29h6" /></svg><div><b>One thing you make</b><p>You finish with one page you can show your boss: your own waste map.</p></div></div>
+          <div class="ex"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="4" /><path d="M14 20l4.5 4.5L27 16" /></svg><div><b>No test, no marks</b><p>Nobody grades you. You learn by doing the project.</p></div></div>
+          <div class="ex"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="14" cy="20" r="6" /><path d="M20 20h13M28 20v5M32 20v4" /></svg><div><b>Pay once, keep it</b><p>No subscription. Buy it once and it stays yours.</p></div></div>
+          <div class="ex"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M8 11h24v15H18l-6 5v-5H8z" /><path d="M13 17h14M13 21h9" /></svg><div><b>Small words</b><p>No jargon. If a word needs a dictionary, Ah Hock does not use it.</p></div></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>FAQs</h2>
+        <details class="fq"><summary>Do I need to know lean or AI before I start?<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>No. The course starts from zero and uses small words. You only need a normal office job, or the wish to work in one.</p></details>
+        <details class="fq"><summary>Who is this course for?<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>Fresh graduates and people changing career who want to understand how a factory office really works.</p></details>
+        <details class="fq"><summary>Is there a test?<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>No. There is no test and no marks. You learn by doing the project.</p></details>
+        <details class="fq"><summary>Will this course get me a job?<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>It does not promise a job. It teaches you to see where the time goes, which is useful in any factory office.</p></details>
+        <details class="fq"><summary>Can I get a refund?<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p>No refunds, so please read the lesson list before you buy.</p></details>
+      </section>
+
+      <a class="cert" href="refunds.html">Information about payment and refunds</a>
+      <p class="k">Category</p>
+      <div class="tags"><span>Lean</span></div>
+      <p class="k">Areas</p>
+      <div class="tags"><span>Factory office</span><span>The eight wastes</span><span>Waste map</span><span>Beginner</span></div>
+    </main>
+
+    <aside class="sd">
+      <div class="cd" id="card">
+        <p class="kp">Purchase this course to keep it forever.</p>
+        <div class="pr">USD 00.00</div>
+        <p class="pn">Example price. Nothing is for sale yet.</p>
+        <button class="buy" type="button" data-draft><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.3" fill="currentColor"/><circle cx="17" cy="19.5" r="1.3" fill="currentColor"/></svg>Buy</button>
+        <p class="fine">Pay once. No refunds, so please read the lesson list first.</p>
+        <hr>
+        <p class="cs2">Course summary</p>
+        <p class="cs3">Units</p>
+        <ul class="sm">
+            <li><span class="uc">U1</span>Start here</li>
+            <li><span class="uc">U2</span>See</li>
+            <li><span class="uc">U3</span>Count</li>
+            <li><span class="uc">U4</span>Your project</li>
+            <li><span class="uc">FP</span>Final project</li>
+        </ul>
+        <hr>
+        <div class="tm"><div>A course by <b>Ah Hock</b><br><span style="color:#737373">Factory office worker</span></div><img src="assets/ahhock-3d-smile.jpg" alt=""></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="band"><div class="w">
+    <h2>More from Ah Hock</h2>
+    <div class="cg4">
+        <a class="cc" href="okay-noted.html">
+          <span class="ci"><img src="assets/obj-3d-doc-deck.jpg" alt="" loading="lazy"><span class="cs"><i>Download</i><i>USD 9.99</i></span></span>
+          <b>Agentic AI: Visualize to Persuade</b>
+          <span class="cb">Ah Hock</span>
+          <span class="cg">See it</span>
+        </a>
+        <a class="cc" href="email-reply.html">
+          <span class="ci"><img src="assets/ahhock-3d-desk.jpg" alt="" loading="lazy"><span class="cs"><i>Download</i><i>USD 9.99</i></span></span>
+          <b>Agentic AI: Email Assistant</b>
+          <span class="cb">Ah Hock</span>
+          <span class="cg">See it</span>
+        </a>
+        <a class="cc" href="waste-hunt.html">
+          <span class="ci"><img src="assets/obj-3d-doc-wastemap.jpg" alt="" loading="lazy"><span class="cs"><i>Download</i><i>USD 9.99</i></span></span>
+          <b>Agentic AI: The Lean Machine</b>
+          <span class="cb">Ah Hock</span>
+          <span class="cg">See it</span>
+        </a>
+        <a class="cc" href="swimlanes.html">
+          <span class="ci"><img src="assets/obj-3d-doc-dashboard.jpg" alt="" loading="lazy"><span class="cs"><i>Download</i><i>USD 0.99</i></span></span>
+          <b>Workflow Swimlanes</b>
+          <span class="cb">Ah Hock</span>
+          <span class="cg">See it</span>
+        </a>
+    </div>
+  </div></div>
+
+  <footer class="ft"><div class="w"><div><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a><a href="https://www.instagram.com/the.industrial.scribe/">Instagram</a></div><div>© 2026 The Industrial Scribe. Written from inside a real Malaysian manufacturing office.</div></div></footer>
+
+  <div class="dock"><div><div class="pr">USD 00.00</div><small>Example price</small></div><button class="buy" type="button" data-draft><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.3" fill="currentColor"/><circle cx="17" cy="19.5" r="1.3" fill="currentColor"/></svg>Buy</button></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'), tt;
+  function say(m){ toast.textContent=m; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){ toast.classList.remove('on'); }, 2600); }
+  document.querySelectorAll('[data-draft]').forEach(function(b){ b.addEventListener('click', function(){ say('This is a layout draft. Nothing is for sale yet.'); }); });
+  var tr=document.getElementById('information');
+  function trl(){ say('The trailer is not made yet.'); }
+  tr.addEventListener('click', trl); tr.addEventListener('keydown', function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); trl(); } });
+  document.querySelectorAll('.lc .lt').forEach(function(t){ t.addEventListener('click', function(){ say('Example lesson. The videos are not made yet.'); }); });
+  var va=document.getElementById('va'), ls=document.getElementById('lessons');
+  va.addEventListener('click', function(){ var open=ls.classList.toggle('cut')===false; va.setAttribute('aria-expanded', open); va.textContent=open?'Show fewer lessons ↑':'View all lessons ↓'; });
+  var bar=document.getElementById('bar'), card=document.getElementById('card'), info=document.querySelector('.info');
+  var tabs=[].slice.call(document.querySelectorAll('#tabs a')), secs=tabs.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var past=info.getBoundingClientRect().top<120;
+    bar.classList.toggle('on', past); card.classList.toggle('up', past);
+    var i=0; secs.forEach(function(s,k){ if(s.getBoundingClientRect().top<160) i=k; });
+    tabs.forEach(function(a,k){ a.classList.toggle('on', k===i); });
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
