@@ -6,6 +6,8 @@
   <meta name="robots" content="noindex">
   <title>Layout draft k38: the homepage | The Industrial Scribe</title>
   <link rel="icon" href="assets/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&display=swap" rel="stylesheet">
   <style>
     :root { --tx:#171717; --mu:#767676; --ln:#e0e0e0; --red:#f20f43; --red2:#d40b39; --yel:#facc15; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -35,6 +37,28 @@
     .cnt { font-size:16px; line-height:24px; color:var(--mu); }
     .sub { font-size:15px; line-height:22px; color:#404040; margin-top:6px; max-width:760px; }
 
+    /* Funnel Display on titles only (same as course draft k37); body text stays the system font */
+    h1, .bo h2, .lg { font-family:"Funnel Display", -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; }
+    h1 { font-size:36px; font-weight:700; line-height:42px; letter-spacing:-.02em; }
+    .lg { font-weight:800; }
+    /* topic pills: the main way to find a lesson */
+    .tps { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; }
+    .tp { display:inline-flex; align-items:center; gap:7px; height:36px; padding:0 14px; border-radius:18px; border:1px solid var(--ln); background:#fff; font-family:inherit; font-size:14px; font-weight:500; color:var(--tx); cursor:pointer; transition:background .15s, color .15s, border-color .15s, transform .12s; }
+    .tp i { font-style:normal; font-size:11px; font-weight:600; color:var(--mu); background:#f2f2f2; border-radius:9px; padding:0 6px; line-height:18px; }
+    .tp:hover { border-color:#a3a3a3; transform:translateY(-1px); } .tp:active { transform:scale(.96); }
+    .tp.on { background:var(--tx); color:#fff; border-color:var(--tx); } .tp.on i { background:#fff; color:var(--tx); }
+    /* free / paid switch with a sliding knob */
+    .seg { display:inline-flex; height:32px; border:1px solid var(--ln); border-radius:24px; padding:2px; position:relative; flex:none; }
+    .seg button { position:relative; z-index:1; border:0; background:none; font-family:inherit; font-size:12px; line-height:18px; padding:0 12px; border-radius:20px; cursor:pointer; color:var(--tx); transition:color .2s; }
+    .seg button.on { color:#fff; }
+    .seg .knob { position:absolute; top:2px; bottom:2px; border-radius:20px; background:var(--tx); transition:left .25s cubic-bezier(.3,1.4,.5,1), width .25s; }
+    .sch { display:flex; align-items:center; gap:6px; height:32px; border:1px solid var(--ln); border-radius:24px; padding:0 12px; color:var(--mu); flex:none; cursor:text; }
+    .sch input { border:0; outline:0; font-family:inherit; font-size:12px; width:150px; color:var(--tx); background:none; }
+    .sch:focus-within { border-color:var(--tx); }
+    .mn label i { font-style:normal; margin-left:auto; color:var(--mu); font-size:12px; }
+    .more { display:none; margin:-24px auto 56px; height:48px; padding:0 32px; border-radius:4px; border:1px solid var(--tx); background:#fff; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; color:var(--tx); }
+    .more.on { display:block; } .more:hover { background:var(--tx); color:#fff; }
+    .cd.over { display:none; }
     /* filters: 32 high pills */
     .fs { display:flex; align-items:center; gap:7px; margin:16px 0 24px; }
     .fl { position:relative; }
@@ -69,9 +93,9 @@
     .bd.fr { background:var(--red); color:#fff; }
     .ov { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:center; padding:24px 12px 8px; color:#fff; font-size:12px; font-weight:600; line-height:18px; background:linear-gradient(transparent, rgba(0,0,0,.62)); }
     .ov-l, .ov-r { display:inline-flex; align-items:center; gap:5px; }
-    .dt { display:inline-flex; gap:2px; margin-right:2px; } .dt i { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.45); } .dt i.on { background:#fff; }
+    .bd.ex { background:#171717; color:#facc15; }
     .bo { display:flex; flex-direction:column; flex:1; padding:10px 12px 12px; }
-    .bo h2 { font-size:16px; font-weight:600; line-height:20px; height:40px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .bo h2 { font-size:17px; font-weight:600; line-height:21px; height:42px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
     .mt { display:flex; justify-content:space-between; gap:10px; font-size:12px; line-height:18px; margin:6px 0 12px; }
     .mt b { font-weight:500; color:var(--mu); }
     .btn { margin-top:auto; display:flex; align-items:center; justify-content:center; height:48px; border-radius:4px; font-size:16px; font-weight:600; line-height:24px; transition:background .15s, color .15s, transform .1s; }
@@ -95,9 +119,12 @@
     @media (max-width:820px) { .gr { grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; } .nv { display:none; } }
     @media (max-width:560px) {
       .w { padding:0 16px; } .gr { grid-template-columns:1fr; }
-      h1 { font-size:24px; line-height:30px; } .top { padding-top:24px; }
+      .top { padding-top:24px; }
       .fs { overflow-x:auto; margin-left:-16px; margin-right:-16px; padding:0 16px 4px; scrollbar-width:none; } .fs::-webkit-scrollbar { display:none; }
       .fl { position:static; } .mn { left:16px !important; right:16px !important; top:auto; margin-top:8px; }
+      h1 { font-size:28px; line-height:33px; }
+      .tps { flex-wrap:nowrap; overflow-x:auto; margin-left:-16px; margin-right:-16px; padding:0 16px 2px; scrollbar-width:none; } .tps::-webkit-scrollbar { display:none; } .tp { flex:none; }
+      .sch input { width:110px; }
       .hd .rt span { display:none; }
     }
   </style>
@@ -106,9 +133,9 @@
   <header class="hd"><div class="w">
     <a class="lg" href="index.html"><img src="assets/ah-hock-mark.jpg" alt="">The Industrial Scribe</a>
     <nav class="nv" aria-label="Main">
+      <a href="#" data-go="course">Courses</a>
       <a href="#" data-go="download">Downloads</a>
       <a href="#" data-go="case">Case studies</a>
-      <a href="#" data-go="free">Free</a>
       <a href="#" data-go="video">Videos</a>
     </nav>
     <div class="rt"><a href="about.html"><span>Meet Ah Hock</span></a><a href="about.html" aria-label="Meet Ah Hock"><img src="assets/ah-hock-mark.jpg" alt=""></a></div>
@@ -117,35 +144,31 @@
   <div class="bc"><div class="w"><span class="home"></span><span class="sep">›</span><span id="crumb">Everything</span></div></div>
 
   <main class="w top">
-    <div class="tt"><h1>AI helpers for factory office work</h1><span class="cnt" id="cnt">18 things</span></div>
-    <p class="sub">Made by Ah Hock, who works in the office of a real factory. Pay once, keep it. Tap a filter to find yours.</p>
+    <div class="tt"><h1>AI helpers for factory office work</h1><span class="cnt" id="cnt">20 things</span></div>
+    <p class="sub">Lessons and tools made by Ah Hock, who works in the office of a real factory. Pick a topic to find yours.</p>
+
+    <div class="tps" id="tps" role="group" aria-label="Topics">
+      <button class="tp on" type="button" data-topic="">All topics <i>20</i></button>
+      <button class="tp" type="button" data-topic="email">Emails <i>6</i></button>
+      <button class="tp" type="button" data-topic="reports">Reports and slides <i>4</i></button>
+      <button class="tp" type="button" data-topic="lean">Lean and waste <i>6</i></button>
+      <button class="tp" type="button" data-topic="ai">AI tools <i>1</i></button>
+      <button class="tp" type="button" data-topic="life">Factory office life <i>2</i></button>
+      <button class="tp" type="button" data-topic="machines">How machines work <i>1</i></button>
+    </div>
 
     <div class="fs" id="fs">
+        <label class="sch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search lessons" aria-label="Search lessons"></label>
+        <div class="seg" id="seg" role="group" aria-label="Price"><span class="knob"></span><button type="button" data-price="" class="on">All</button><button type="button" data-price="free">Free</button><button type="button" data-price="paid">Paid</button></div>
         <div class="fl" data-key="kind">
           <button class="chip" type="button" aria-expanded="false">Type<span class="ct"></span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="mn" role="group" aria-label="Type">
-            <label><input type="checkbox" value="download"> Agentic AI downloads</label>
-            <label><input type="checkbox" value="case"> Case studies</label>
-            <label><input type="checkbox" value="free"> Free tools</label>
-            <label><input type="checkbox" value="video"> Videos</label>
-          </div>
-        </div>
-        <div class="fl" data-key="topic">
-          <button class="chip" type="button" aria-expanded="false">Topic<span class="ct"></span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="mn" role="group" aria-label="Topic">
-            <label><input type="checkbox" value="email"> Emails</label>
-            <label><input type="checkbox" value="reports"> Reports and slides</label>
-            <label><input type="checkbox" value="lean"> Lean and waste</label>
-            <label><input type="checkbox" value="ai"> Checking your AI</label>
-            <label><input type="checkbox" value="life"> Factory office life</label>
-            <label><input type="checkbox" value="machines"> How machines work</label>
-          </div>
-        </div>
-        <div class="fl" data-key="price">
-          <button class="chip" type="button" aria-expanded="false">Price<span class="ct"></span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="mn" role="group" aria-label="Price">
-            <label><input type="checkbox" value="free"> Free</label>
-            <label><input type="checkbox" value="paid"> Paid</label>
+            <label><input type="checkbox" value="course"> Courses <i>1</i></label>
+            <label><input type="checkbox" value="lesson"> Single lessons <i>1</i></label>
+            <label><input type="checkbox" value="download"> Agentic AI downloads <i>4</i></label>
+            <label><input type="checkbox" value="case"> Case studies <i>2</i></label>
+            <label><input type="checkbox" value="free"> Free tools <i>4</i></label>
+            <label><input type="checkbox" value="video"> Videos <i>8</i></label>
           </div>
         </div>
         <button class="clr" id="clr" type="button">Clear all</button>
@@ -160,11 +183,35 @@
     </div>
 
     <div class="gr" id="gr">
-      <article class="cd" data-kind="download" data-topic="reports" data-price="paid" data-n="9.99" data-i="0">
+      <article class="cd" data-kind="course" data-topic="lean" data-price="paid" data-n="0.0" data-i="0" data-q="see the waste in a factory office course · 14 lessons lean and waste">
+        <a class="pic" href="course-draft-k37.html" tabindex="-1" aria-hidden="true">
+          <img src="course/still-office.jpg" alt="" loading="eager" width="720" height="405">
+          <span class="bd ex">EXAMPLE</span>
+          <span class="ov"><span class="ov-l">Course · 14 lessons</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>54m</span></span>
+        </a>
+        <div class="bo">
+          <h2><a href="course-draft-k37.html">See the Waste in a Factory Office</a></h2>
+          <p class="mt"><span>Ah Hock</span><b>Example</b></p>
+          <a class="btn ink" href="course-draft-k37.html">See course</a>
+        </div>
+      </article>
+      <article class="cd" data-kind="lesson" data-topic="lean" data-price="paid" data-n="0.0" data-i="1" data-q="what a waste map is lesson lean and waste">
+        <a class="pic" href="course-draft-k37.html#lessons" tabindex="-1" aria-hidden="true">
+          <img src="course/still-slide.jpg" alt="" loading="eager" width="720" height="405">
+          <span class="bd ex">EXAMPLE</span>
+          <span class="ov"><span class="ov-l">Lesson</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>3:40</span></span>
+        </a>
+        <div class="bo">
+          <h2><a href="course-draft-k37.html#lessons">What a waste map is</a></h2>
+          <p class="mt"><span>Ah Hock</span><b>Example</b></p>
+          <a class="btn red" href="course-draft-k37.html#lessons">Watch now</a>
+        </div>
+      </article>
+      <article class="cd" data-kind="download" data-topic="reports" data-price="paid" data-n="9.99" data-i="2" data-q="agentic ai: visualize to persuade download reports and slides">
         <a class="pic" href="okay-noted.html" tabindex="-1" aria-hidden="true">
           <img src="assets/obj-3d-doc-deck.jpg" alt="" loading="eager" width="720" height="405">
           <span class="bd">AGENTIC AI</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class="on"></i><i class="on"></i></span>Download</span></span>
+          <span class="ov"><span class="ov-l">Download</span></span>
         </a>
         <div class="bo">
           <h2><a href="okay-noted.html">Agentic AI: Visualize to Persuade</a></h2>
@@ -172,11 +219,11 @@
           <a class="btn ink" href="okay-noted.html">See it</a>
         </div>
       </article>
-      <article class="cd" data-kind="download" data-topic="email" data-price="paid" data-n="9.99" data-i="1">
+      <article class="cd" data-kind="download" data-topic="email" data-price="paid" data-n="9.99" data-i="3" data-q="agentic ai: email assistant download emails">
         <a class="pic" href="email-reply.html" tabindex="-1" aria-hidden="true">
           <img src="assets/ahhock-3d-desk.jpg" alt="" loading="eager" width="720" height="405">
           <span class="bd">AGENTIC AI</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class="on"></i><i class="on"></i></span>Download</span></span>
+          <span class="ov"><span class="ov-l">Download</span></span>
         </a>
         <div class="bo">
           <h2><a href="email-reply.html">Agentic AI: Email Assistant</a></h2>
@@ -184,11 +231,11 @@
           <a class="btn ink" href="email-reply.html">See it</a>
         </div>
       </article>
-      <article class="cd" data-kind="download" data-topic="lean" data-price="paid" data-n="9.99" data-i="2">
+      <article class="cd" data-kind="download" data-topic="lean" data-price="paid" data-n="9.99" data-i="4" data-q="agentic ai: the lean machine download lean and waste">
         <a class="pic" href="waste-hunt.html" tabindex="-1" aria-hidden="true">
           <img src="assets/obj-3d-doc-wastemap.jpg" alt="" loading="eager" width="720" height="405">
           <span class="bd">AGENTIC AI</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class="on"></i><i class="on"></i></span>Download</span></span>
+          <span class="ov"><span class="ov-l">Download</span></span>
         </a>
         <div class="bo">
           <h2><a href="waste-hunt.html">Agentic AI: The Lean Machine</a></h2>
@@ -196,11 +243,11 @@
           <a class="btn ink" href="waste-hunt.html">See it</a>
         </div>
       </article>
-      <article class="cd" data-kind="download" data-topic="ai" data-price="paid" data-n="0.99" data-i="3">
+      <article class="cd" data-kind="download" data-topic="ai" data-price="paid" data-n="0.99" data-i="5" data-q="workflow swimlanes download ai tools">
         <a class="pic" href="swimlanes.html" tabindex="-1" aria-hidden="true">
           <img src="assets/obj-3d-doc-dashboard.jpg" alt="" loading="eager" width="720" height="405">
           <span class="bd">CLAUDE CODE</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class="on"></i><i class="on"></i></span>Download</span></span>
+          <span class="ov"><span class="ov-l">Download</span></span>
         </a>
         <div class="bo">
           <h2><a href="swimlanes.html">Workflow Swimlanes</a></h2>
@@ -208,11 +255,11 @@
           <a class="btn ink" href="swimlanes.html">See it</a>
         </div>
       </article>
-      <article class="cd" data-kind="case" data-topic="email" data-price="paid" data-n="18.99" data-i="4">
+      <article class="cd" data-kind="case" data-topic="email" data-price="paid" data-n="18.99" data-i="6" data-q="how i stopped losing promises in email threads pdf emails">
         <a class="pic" href="lessons.html#cs-casedesk" tabindex="-1" aria-hidden="true">
           <img src="home/cs-casedesk.jpg" alt="" loading="eager" width="720" height="405">
           <span class="bd">CASE STUDY</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class="on"></i><i class=""></i></span>PDF</span><span class="ov-r">28 pages</span></span>
+          <span class="ov"><span class="ov-l">PDF</span><span class="ov-r">28 pages</span></span>
         </a>
         <div class="bo">
           <h2><a href="lessons.html#cs-casedesk">How I Stopped Losing Promises in Email Threads</a></h2>
@@ -220,11 +267,11 @@
           <a class="btn ink" href="lessons.html#cs-casedesk">See it</a>
         </div>
       </article>
-      <article class="cd" data-kind="case" data-topic="reports" data-price="paid" data-n="18.99" data-i="5">
+      <article class="cd" data-kind="case" data-topic="reports" data-price="paid" data-n="18.99" data-i="7" data-q="building so-what reports pdf reports and slides">
         <a class="pic" href="lessons.html#cs-sowhat" tabindex="-1" aria-hidden="true">
           <img src="home/cs-sowhat.jpg" alt="" loading="eager" width="720" height="405">
           <span class="bd">CASE STUDY</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class="on"></i><i class=""></i></span>PDF</span><span class="ov-r">23 pages</span></span>
+          <span class="ov"><span class="ov-l">PDF</span><span class="ov-r">23 pages</span></span>
         </a>
         <div class="bo">
           <h2><a href="lessons.html#cs-sowhat">Building So-What Reports</a></h2>
@@ -232,11 +279,11 @@
           <a class="btn ink" href="lessons.html#cs-sowhat">See it</a>
         </div>
       </article>
-      <article class="cd" data-kind="free" data-topic="lean" data-price="free" data-n="0" data-i="6">
+      <article class="cd" data-kind="free" data-topic="lean" data-price="free" data-n="0.0" data-i="8" data-q="spot the waste game lean and waste">
         <a class="pic" href="spot-the-waste.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/obj-3d-machine-solo.jpg" alt="" loading="eager" width="720" height="405">
+          <img src="assets/obj-3d-machine-solo.jpg" alt="" loading="lazy" width="720" height="405">
           <span class="bd fr">FREE</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class=""></i><i class=""></i></span>Game</span><span class="ov-r">8 wastes</span></span>
+          <span class="ov"><span class="ov-l">Game</span><span class="ov-r">8 wastes</span></span>
         </a>
         <div class="bo">
           <h2><a href="spot-the-waste.html">Spot the Waste</a></h2>
@@ -244,11 +291,11 @@
           <a class="btn red" href="spot-the-waste.html">Play now</a>
         </div>
       </article>
-      <article class="cd" data-kind="free" data-topic="life" data-price="free" data-n="0" data-i="7">
+      <article class="cd" data-kind="free" data-topic="life" data-price="free" data-n="0.0" data-i="9" data-q="which insider are you? test factory office life">
         <a class="pic" href="insider-test.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/ahhock-3d-point.jpg" alt="" loading="eager" width="720" height="405">
+          <img src="assets/ahhock-3d-point.jpg" alt="" loading="lazy" width="720" height="405">
           <span class="bd fr">FREE</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class=""></i><i class=""></i></span>Test</span><span class="ov-r">30 questions</span></span>
+          <span class="ov"><span class="ov-l">Test</span><span class="ov-r">30 questions</span></span>
         </a>
         <div class="bo">
           <h2><a href="insider-test.html">Which Insider Are You?</a></h2>
@@ -256,11 +303,11 @@
           <a class="btn red" href="insider-test.html">Take the test</a>
         </div>
       </article>
-      <article class="cd" data-kind="free" data-topic="reports" data-price="free" data-n="0" data-i="8">
+      <article class="cd" data-kind="free" data-topic="reports" data-price="free" data-n="0.0" data-i="10" data-q="the pre-ship checklist checklist reports and slides">
         <a class="pic" href="free-checklist.html" tabindex="-1" aria-hidden="true">
           <img src="assets/obj-3d-doc-sop.jpg" alt="" loading="lazy" width="720" height="405">
           <span class="bd fr">FREE</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class=""></i><i class=""></i></span>Checklist</span><span class="ov-r">10 checks</span></span>
+          <span class="ov"><span class="ov-l">Checklist</span><span class="ov-r">10 checks</span></span>
         </a>
         <div class="bo">
           <h2><a href="free-checklist.html">The Pre-Ship Checklist</a></h2>
@@ -268,11 +315,11 @@
           <a class="btn red" href="free-checklist.html">Get it free</a>
         </div>
       </article>
-      <article class="cd" data-kind="free" data-topic="lean" data-price="free" data-n="0" data-i="9">
+      <article class="cd" data-kind="free" data-topic="lean" data-price="free" data-n="0.0" data-i="11" data-q="factory lessons with ah hock lessons lean and waste">
         <a class="pic" href="lessons.html" tabindex="-1" aria-hidden="true">
           <img src="assets/ahhock-3d-smile.jpg" alt="" loading="lazy" width="720" height="405">
           <span class="bd fr">FREE</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class=""></i><i class=""></i></span>Lessons</span></span>
+          <span class="ov"><span class="ov-l">Lessons</span></span>
         </a>
         <div class="bo">
           <h2><a href="lessons.html">Factory Lessons with Ah Hock</a></h2>
@@ -280,11 +327,11 @@
           <a class="btn red" href="lessons.html">Start now</a>
         </div>
       </article>
-      <article class="cd" data-kind="video" data-topic="reports" data-price="free" data-n="0" data-i="10">
+      <article class="cd" data-kind="video" data-topic="reports" data-price="free" data-n="0.0" data-i="12" data-q="the boss says &quot;okay, noted&quot; story reports and slides">
         <a class="pic" href="video/okay-noted.mp4" data-video="video/okay-noted.mp4" tabindex="-1" aria-hidden="true">
           <img src="home/v-okay-noted.jpg" alt="" loading="lazy" width="720" height="405">
           <span class="bd">VIDEO</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class=""></i><i class=""></i></span>Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:41</span></span>
+          <span class="ov"><span class="ov-l">Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:41</span></span>
         </a>
         <div class="bo">
           <h2><a href="video/okay-noted.mp4" data-video="video/okay-noted.mp4">The boss says &quot;Okay, noted&quot;</a></h2>
@@ -292,11 +339,11 @@
           <a class="btn red" href="video/okay-noted.mp4" data-video="video/okay-noted.mp4">Watch now</a>
         </div>
       </article>
-      <article class="cd" data-kind="video" data-topic="email" data-price="free" data-n="0" data-i="11">
+      <article class="cd" data-kind="video" data-topic="email" data-price="free" data-n="0.0" data-i="13" data-q="version 14 of one reply story emails">
         <a class="pic" href="video/version-fourteen.mp4" data-video="video/version-fourteen.mp4" tabindex="-1" aria-hidden="true">
           <img src="home/v-version-fourteen.jpg" alt="" loading="lazy" width="720" height="405">
           <span class="bd">VIDEO</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class=""></i><i class=""></i></span>Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:48</span></span>
+          <span class="ov"><span class="ov-l">Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:48</span></span>
         </a>
         <div class="bo">
           <h2><a href="video/version-fourteen.mp4" data-video="video/version-fourteen.mp4">Version 14 of one reply</a></h2>
@@ -304,11 +351,11 @@
           <a class="btn red" href="video/version-fourteen.mp4" data-video="video/version-fourteen.mp4">Watch now</a>
         </div>
       </article>
-      <article class="cd" data-kind="video" data-topic="life" data-price="free" data-n="0" data-i="12">
+      <article class="cd" data-kind="video" data-topic="life" data-price="free" data-n="0.0" data-i="14" data-q="promised friday. friday is a holiday. story factory office life">
         <a class="pic" href="video/promised-friday.mp4" data-video="video/promised-friday.mp4" tabindex="-1" aria-hidden="true">
           <img src="home/v-promised-friday.jpg" alt="" loading="lazy" width="720" height="405">
           <span class="bd">VIDEO</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class=""></i><i class=""></i></span>Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:32</span></span>
+          <span class="ov"><span class="ov-l">Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:32</span></span>
         </a>
         <div class="bo">
           <h2><a href="video/promised-friday.mp4" data-video="video/promised-friday.mp4">Promised Friday. Friday is a holiday.</a></h2>
@@ -316,11 +363,11 @@
           <a class="btn red" href="video/promised-friday.mp4" data-video="video/promised-friday.mp4">Watch now</a>
         </div>
       </article>
-      <article class="cd" data-kind="video" data-topic="lean" data-price="free" data-n="0" data-i="13">
+      <article class="cd" data-kind="video" data-topic="lean" data-price="free" data-n="0.0" data-i="15" data-q="forty screws, four signatures story lean and waste">
         <a class="pic" href="video/forty-screws.mp4" data-video="video/forty-screws.mp4" tabindex="-1" aria-hidden="true">
           <img src="home/v-forty-screws.jpg" alt="" loading="lazy" width="720" height="405">
           <span class="bd">VIDEO</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class=""></i><i class=""></i></span>Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:28</span></span>
+          <span class="ov"><span class="ov-l">Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:28</span></span>
         </a>
         <div class="bo">
           <h2><a href="video/forty-screws.mp4" data-video="video/forty-screws.mp4">Forty screws, four signatures</a></h2>
@@ -328,11 +375,11 @@
           <a class="btn red" href="video/forty-screws.mp4" data-video="video/forty-screws.mp4">Watch now</a>
         </div>
       </article>
-      <article class="cd" data-kind="video" data-topic="email" data-price="free" data-n="0" data-i="14">
+      <article class="cd" data-kind="video" data-topic="email" data-price="free" data-n="0.0" data-i="16" data-q="the quotation, before lunch story emails">
         <a class="pic" href="video/before-his-lunch.mp4" data-video="video/before-his-lunch.mp4" tabindex="-1" aria-hidden="true">
           <img src="home/v-before-his-lunch.jpg" alt="" loading="lazy" width="720" height="405">
           <span class="bd">VIDEO</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class=""></i><i class=""></i></span>Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:32</span></span>
+          <span class="ov"><span class="ov-l">Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:32</span></span>
         </a>
         <div class="bo">
           <h2><a href="video/before-his-lunch.mp4" data-video="video/before-his-lunch.mp4">The quotation, before lunch</a></h2>
@@ -340,11 +387,11 @@
           <a class="btn red" href="video/before-his-lunch.mp4" data-video="video/before-his-lunch.mp4">Watch now</a>
         </div>
       </article>
-      <article class="cd" data-kind="video" data-topic="email" data-price="free" data-n="0" data-i="15">
+      <article class="cd" data-kind="video" data-topic="email" data-price="free" data-n="0.0" data-i="17" data-q="what is the lead time? story emails">
         <a class="pic" href="video/lead-time.mp4" data-video="video/lead-time.mp4" tabindex="-1" aria-hidden="true">
           <img src="home/v-lead-time.jpg" alt="" loading="lazy" width="720" height="405">
           <span class="bd">VIDEO</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class=""></i><i class=""></i></span>Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:31</span></span>
+          <span class="ov"><span class="ov-l">Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:31</span></span>
         </a>
         <div class="bo">
           <h2><a href="video/lead-time.mp4" data-video="video/lead-time.mp4">What is the lead time?</a></h2>
@@ -352,11 +399,11 @@
           <a class="btn red" href="video/lead-time.mp4" data-video="video/lead-time.mp4">Watch now</a>
         </div>
       </article>
-      <article class="cd" data-kind="video" data-topic="email" data-price="free" data-n="0" data-i="16">
+      <article class="cd" data-kind="video" data-topic="email" data-price="free" data-n="0.0" data-i="18" data-q="waiting for the customer to reply story emails">
         <a class="pic" href="video/noted-thanks.mp4" data-video="video/noted-thanks.mp4" tabindex="-1" aria-hidden="true">
           <img src="home/v-noted-thanks.jpg" alt="" loading="lazy" width="720" height="405">
           <span class="bd">VIDEO</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class=""></i><i class=""></i></span>Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:18</span></span>
+          <span class="ov"><span class="ov-l">Story</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>0:18</span></span>
         </a>
         <div class="bo">
           <h2><a href="video/noted-thanks.mp4" data-video="video/noted-thanks.mp4">Waiting for the customer to reply</a></h2>
@@ -364,11 +411,11 @@
           <a class="btn red" href="video/noted-thanks.mp4" data-video="video/noted-thanks.mp4">Watch now</a>
         </div>
       </article>
-      <article class="cd" data-kind="video" data-topic="machines" data-price="free" data-n="0" data-i="17">
+      <article class="cd" data-kind="video" data-topic="machines" data-price="free" data-n="0.0" data-i="19" data-q="how a stamping press works how it works how machines work">
         <a class="pic" href="video/stamping-press.mp4" data-video="video/stamping-press.mp4" tabindex="-1" aria-hidden="true">
           <img src="home/v-stamping-press.jpg" alt="" loading="lazy" width="720" height="405">
           <span class="bd">VIDEO</span>
-          <span class="ov"><span class="ov-l"><span class="dt"><i class="on"></i><i class=""></i><i class=""></i></span>How it works</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>1:02</span></span>
+          <span class="ov"><span class="ov-l">How it works</span><span class="ov-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>1:02</span></span>
         </a>
         <div class="bo">
           <h2><a href="video/stamping-press.mp4" data-video="video/stamping-press.mp4">How a stamping press works</a></h2>
@@ -377,6 +424,7 @@
         </div>
       </article>
     </div>
+    <button class="more" id="more" type="button">Show more</button>
     <p class="none" id="none">Nothing fits all of those. <button class="clr on" type="button" data-clear>Clear the filters</button></p>
 
     <div class="note">
@@ -394,9 +442,9 @@
 
 <script>
 (function(){
-  var cards=[].slice.call(document.querySelectorAll('.cd')), gr=document.getElementById('gr');
-  var fls=[].slice.call(document.querySelectorAll('.fl')), sel={kind:[],topic:[],price:[]}, sort='pick';
-  var NAMES={download:'Agentic AI downloads',case:'Case studies',free:'Free tools',video:'Videos'};
+  var cards=[].slice.call(document.querySelectorAll('.cd')), gr=document.getElementById('gr'), PER=24, shown=PER;
+  var fls=[].slice.call(document.querySelectorAll('.fl')), st={kind:[],topic:'',price:'',q:''}, sort='pick';
+  var NAMES={course:'Courses',lesson:'Single lessons',download:'Agentic AI downloads',case:'Case studies',free:'Free tools',video:'Videos'};
   function closeAll(except){ fls.forEach(function(f){ if(f!==except){ f.classList.remove('open'); f.querySelector('.chip').setAttribute('aria-expanded','false'); } }); }
   fls.forEach(function(f){
     var b=f.querySelector('.chip');
@@ -405,33 +453,47 @@
   });
   document.addEventListener('click', function(){ closeAll(); });
   document.addEventListener('keydown', function(ev){ if(ev.key==='Escape'){ closeAll(); shut(); } });
-  document.querySelectorAll('.fl[data-key] input').forEach(function(i){ i.addEventListener('change', read); });
-  function read(){
-    document.querySelectorAll('.fl[data-key]').forEach(function(f){
-      var k=f.dataset.key, v=[].slice.call(f.querySelectorAll('input:checked')).map(function(i){ return i.value; });
-      sel[k]=v; var c=f.querySelector('.chip'); c.classList.toggle('has', v.length>0); c.querySelector('.ct').textContent=v.length||'';
-    });
-    draw();
+  function readKinds(){
+    st.kind=[].slice.call(document.querySelectorAll('.fl[data-key=kind] input:checked')).map(function(i){ return i.value; });
+    var c=document.querySelector('.fl[data-key=kind] .chip'); c.classList.toggle('has', st.kind.length>0); c.querySelector('.ct').textContent=st.kind.length||'';
+  }
+  document.querySelectorAll('.fl[data-key=kind] input').forEach(function(i){ i.addEventListener('change', function(){ readKinds(); shown=PER; draw(); }); });
+  var tps=[].slice.call(document.querySelectorAll('.tp'));
+  function setTopic(t){ st.topic=t; tps.forEach(function(b){ b.classList.toggle('on', b.dataset.topic===t); }); }
+  tps.forEach(function(b){ b.addEventListener('click', function(){ setTopic(b.dataset.topic); shown=PER; draw(); }); });
+  var seg=document.getElementById('seg'), knob=seg.querySelector('.knob'), sb=[].slice.call(seg.querySelectorAll('button'));
+  function setPrice(p){ st.price=p; sb.forEach(function(b){ var on=b.dataset.price===p; b.classList.toggle('on', on); if(on){ knob.style.left=b.offsetLeft+'px'; knob.style.width=b.offsetWidth+'px'; } }); }
+  sb.forEach(function(b){ b.addEventListener('click', function(){ setPrice(b.dataset.price); shown=PER; draw(); }); });
+  var q=document.getElementById('q'), qt;
+  q.addEventListener('input', function(){ clearTimeout(qt); qt=setTimeout(function(){ st.q=q.value.trim().toLowerCase(); shown=PER; draw(); }, 120); });
+  function fits(c){
+    if(st.kind.length && st.kind.indexOf(c.dataset.kind)<0) return false;
+    if(st.topic && c.dataset.topic!==st.topic) return false;
+    if(st.price && c.dataset.price!==st.price) return false;
+    if(st.q && st.q.split(/\s+/).some(function(w){ return c.dataset.q.indexOf(w)<0; })) return false;
+    return true;
   }
   function draw(){
-    var n=0;
+    var n=0, vis=0;
     var list=cards.slice().sort(function(a,b){
       if(sort==='low') return a.dataset.n-b.dataset.n || a.dataset.i-b.dataset.i;
       if(sort==='high') return b.dataset.n-a.dataset.n || a.dataset.i-b.dataset.i;
       return a.dataset.i-b.dataset.i;
     });
     list.forEach(function(c){
-      var ok=['kind','topic','price'].every(function(k){ return !sel[k].length || sel[k].indexOf(c.dataset[k])>-1; });
-      gr.appendChild(c); c.classList.toggle('hide', !ok); c.classList.remove('in');
-      if(ok){ void c.offsetWidth; c.style.animationDelay=(n*28)+'ms'; c.classList.add('in'); n++; }
+      var ok=fits(c); gr.appendChild(c); c.classList.toggle('hide', !ok); c.classList.remove('in','over');
+      if(ok){ n++; if(n>shown){ c.classList.add('over'); } else { void c.offsetWidth; c.style.animationDelay=(Math.min(vis,24)*24)+'ms'; c.classList.add('in'); vis++; } }
     });
     document.getElementById('cnt').textContent=n+(n===1?' thing':' things');
     document.getElementById('none').classList.toggle('on', n===0);
-    var any=sel.kind.length||sel.topic.length||sel.price.length;
+    var more=document.getElementById('more'); more.classList.toggle('on', n>shown); more.textContent='Show more ('+(n-shown)+' left)';
+    var any=st.kind.length||st.topic||st.price||st.q;
     document.getElementById('clr').classList.toggle('on', !!any);
-    document.getElementById('crumb').textContent = sel.kind.length===1 ? NAMES[sel.kind[0]] : 'Everything';
+    var tname=st.topic ? document.querySelector('.tp[data-topic="'+st.topic+'"]').firstChild.textContent.trim() : '';
+    document.getElementById('crumb').textContent = st.kind.length===1 ? NAMES[st.kind[0]] : (tname || 'Everything');
   }
-  function clear(){ document.querySelectorAll('.fl[data-key] input').forEach(function(i){ i.checked=false; }); read(); }
+  document.getElementById('more').addEventListener('click', function(){ shown+=PER; draw(); });
+  function clear(){ document.querySelectorAll('.fl[data-key=kind] input').forEach(function(i){ i.checked=false; }); readKinds(); setTopic(''); setPrice(''); q.value=''; st.q=''; shown=PER; draw(); }
   document.getElementById('clr').addEventListener('click', clear);
   document.querySelector('[data-clear]').addEventListener('click', clear);
   document.querySelectorAll('.srt .mn button').forEach(function(b){ b.addEventListener('click', function(){
@@ -439,8 +501,8 @@
     document.getElementById('srtl').textContent=b.textContent; closeAll(); draw();
   }); });
   document.querySelectorAll('[data-go]').forEach(function(a){ a.addEventListener('click', function(ev){
-    ev.preventDefault(); document.querySelectorAll('.fl[data-key] input').forEach(function(i){ i.checked = i.closest('[data-key]').dataset.key==='kind' && i.value===a.dataset.go; }); read();
-    window.scrollTo({top:document.getElementById('fs').getBoundingClientRect().top+scrollY-70, behavior:'smooth'});
+    ev.preventDefault(); document.querySelectorAll('.fl[data-key=kind] input').forEach(function(i){ i.checked = i.value===a.dataset.go; }); readKinds(); shown=PER; draw();
+    window.scrollTo({top:document.getElementById('tps').getBoundingClientRect().top+scrollY-80, behavior:'smooth'});
   }); });
   var vp=document.getElementById('vp'), vv=document.getElementById('vv');
   function shut(){ if(!vp.classList.contains('on')) return; vv.pause(); vv.removeAttribute('src'); vv.load(); vp.classList.remove('on'); }
@@ -448,6 +510,9 @@
     ev.preventDefault(); vv.src=a.dataset.video; vp.classList.add('on'); var p=vv.play(); if(p&&p.catch) p.catch(function(){});
   }); });
   vp.addEventListener('click', function(ev){ if(ev.target!==vv) shut(); });
+  setPrice(''); addEventListener('resize', function(){ setPrice(st.price); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setPrice(st.price); });
+  draw();
 })();
 </script>
 </body>
