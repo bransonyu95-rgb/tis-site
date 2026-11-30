@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>(function(){var t;try{t=localStorage.getItem('tis-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t)})();</script>
+  
   <title>Agentic AI in Manufacturing | The Industrial Scribe</title>
   <meta name="description" content="Agentic AI downloads, real case studies, free tools and short videos for factory office work. Find yours by topic. Pay once.">
   <link rel="canonical" href="https://theindustrialscribe.com/">
@@ -58,7 +58,6 @@
     .tp i { font-style:normal; font-size:11px; font-weight:600; color:var(--mu); background:#f2f2f2; border-radius:9px; padding:0 6px; line-height:18px; }
     .tp:hover { border-color:#a3a3a3; transform:translateY(-1px); } .tp:active { transform:scale(.96); }
     .tp.on { background:var(--tx); color:#fff; border-color:var(--tx); } .tp.on i { background:#fff; color:var(--tx); }
-    /* free / paid switch with a sliding knob */
     .seg { display:inline-flex; height:32px; border:1px solid var(--ln); border-radius:24px; padding:2px; position:relative; flex:none; }
     .seg button { position:relative; z-index:1; border:0; background:none; font-family:inherit; font-size:12px; line-height:18px; padding:0 12px; border-radius:20px; cursor:pointer; color:var(--tx); transition:color .2s; }
     .seg button.on { color:#fff; }
@@ -141,51 +140,43 @@
     }
     html { scroll-padding-top:72px; }
     .anc { position:relative; height:0; overflow:hidden; } .anc span { position:absolute; top:0; }
+    
+    
 
-    /* Light / Dark switch in the black header (same key 'tis-theme' as every other page; first visit light) */
-    .tsw { display:inline-flex; align-items:center; gap:8px; border:0; background:none; padding:4px 0; cursor:pointer; font-family:inherit; font-size:13px; line-height:18px; color:#fafafa; -webkit-tap-highlight-color:transparent; flex:none; }
-    .tsw .tw { opacity:.5; transition:opacity .25s; } html:not([data-theme=dark]) .tsw .l, html[data-theme=dark] .tsw .d { opacity:1; }
-    .tsw .tk { position:relative; flex:none; width:46px; height:26px; border-radius:13px; background:#404040; border:1px solid #5a5a5a; transition:background .3s, border-color .3s, box-shadow .3s; }
-    .tsw .tk i { position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#facc15; box-shadow:0 0 10px rgba(250,204,21,.75); transition:transform .38s cubic-bezier(.3,1.5,.5,1), background .3s, box-shadow .3s; animation:tswpeek 1.1s ease-in-out 1.4s 2; }
-    @keyframes tswpeek { 0%,100% { translate:0 0; } 45% { translate:8px 0; } }
-    @keyframes tswpeekb { 0%,100% { translate:0 0; } 45% { translate:-8px 0; } }
-    .tsw:hover .tk { border-color:#a3a3a3; } .tsw:active .tk i { scale:.86; }
-    .tsw:focus-visible { outline:2px solid #facc15; outline-offset:3px; border-radius:14px; }
-    html[data-theme=dark] .tsw .tk { background:#0D1330; border-color:#7dd3fc; box-shadow:0 0 14px rgba(56,189,248,.55); }
-    html[data-theme=dark] .tsw .tk i { transform:translateX(20px); background:transparent; box-shadow:inset -6px -2px 0 0 #EEF1FF; animation-name:tswpeekb; }
-    ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
-    html.theming *, html.theming *::before, html.theming *::after { transition:background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease !important; }
-    @media (prefers-reduced-motion: reduce) { .tsw .tk i { animation:none; transition:none; } }
-    @media (max-width:820px) { .tsw .tw { display:none; } }
+    /* ===== k39: the glass top bar (Apple "Liquid Glass" look; refraction in Chrome, frosted glass elsewhere) ===== */
+    html { scroll-padding-top:84px; }
+    .hd { position:sticky; top:10px; height:auto; margin-top:10px; background:none; box-shadow:none; color:#171717; z-index:40; }
+    .hd .w { position:relative; height:58px; padding:0 10px 0 12px; border-radius:29px; isolation:isolate;
+      background:rgba(255,255,255,.62);
+      -webkit-backdrop-filter:blur(16px) saturate(190%) brightness(1.04); backdrop-filter:blur(16px) saturate(190%) brightness(1.04);
+      box-shadow:inset 0 1px 1px rgba(255,255,255,.95), inset 0 -1px 1px rgba(255,255,255,.45), inset 0 0 18px rgba(255,255,255,.35),
+        0 0 0 .5px rgba(0,0,0,.10), 0 10px 34px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06);
+      transition:background .3s, box-shadow .3s; }
+    .hd .w.refract { -webkit-backdrop-filter:url(#lgf); backdrop-filter:url(#lgf); background:rgba(255,255,255,.58); }
+    .hd .lg, .hd .nv a, .hd .rt a { text-shadow:0 0 12px rgba(255,255,255,.9), 0 0 2px rgba(255,255,255,.8); }
+    /* the shiny rim: brighter top-left and bottom-right, like light on a glass edge */
+    .hd .w::before { content:''; position:absolute; inset:0; border-radius:inherit; padding:1.2px; pointer-events:none; z-index:2;
+      background:linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.15) 30%, rgba(255,255,255,0) 50%, rgba(255,255,255,.15) 70%, rgba(255,255,255,.85));
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite:exclude; }
+    /* a soft light that follows the mouse across the glass */
+    .hd .w::after { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1; opacity:0; transition:opacity .35s;
+      background:radial-gradient(160px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.75), rgba(255,255,255,0) 65%); }
+    .hd .w:hover::after { opacity:1; }
+    .hd .w > * { position:relative; z-index:1; }
+    .hd .w.stuck { box-shadow:inset 0 1px 1px rgba(255,255,255,.95), inset 0 -1px 1px rgba(255,255,255,.45), inset 0 0 18px rgba(255,255,255,.35),
+        0 0 0 .5px rgba(0,0,0,.12), 0 16px 44px rgba(0,0,0,.20), 0 3px 8px rgba(0,0,0,.08); }
+    @media (max-width:1220px) { .hd .w { margin:0 20px; } }
+    @media (max-width:560px) { .hd { top:8px; margin-top:8px; } .hd .w { margin:0 10px; height:54px; padding:0 8px 0 9px; } }
 
-    /* the dark skin (palette of the other pages: page #060814, cards #0D1330, text #EEF1FF, soft #A9B3D1) */
-    html[data-theme=dark] { color-scheme:dark; }
-    html[data-theme=dark] body { background:#060814; color:#EEF1FF; }
-    html[data-theme=dark] body::before { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(60% 50% at 88% -8%, rgba(37,99,235,.30), transparent 70%), radial-gradient(48% 44% at -6% 38%, rgba(236,72,153,.17), transparent 70%), radial-gradient(50% 40% at 100% 90%, rgba(56,189,248,.12), transparent 70%); }
-    html[data-theme=dark] .hd { background:#0a0f24; box-shadow:0 1px 0 #1E2A5E; }
-    html[data-theme=dark] .bc { border-bottom-color:#2A3663; } html[data-theme=dark] .bc .w { color:#A9B3D1; }
-    html[data-theme=dark] .cnt, html[data-theme=dark] .sub { color:#A9B3D1; }
-    html[data-theme=dark] .tp { background:#0D1330; border-color:#2A3663; color:#EEF1FF; }
-    html[data-theme=dark] .tp i { background:#1A2247; color:#A9B3D1; }
-    html[data-theme=dark] .tp:hover { border-color:#5F74A8; }
-    html[data-theme=dark] .tp.on { background:#EEF1FF; border-color:#EEF1FF; color:#060814; } html[data-theme=dark] .tp.on i { background:#060814; color:#EEF1FF; }
-    html[data-theme=dark] .seg, html[data-theme=dark] .sch, html[data-theme=dark] .chip { border-color:#2A3663; background:#0D1330; }
-    html[data-theme=dark] .seg button, html[data-theme=dark] .chip, html[data-theme=dark] .sch input, html[data-theme=dark] .clr { color:#EEF1FF; }
-    html[data-theme=dark] .seg button.on { color:#060814; } html[data-theme=dark] .seg .knob { background:#EEF1FF; }
-    html[data-theme=dark] .sch { color:#A9B3D1; } html[data-theme=dark] .sch:focus-within, html[data-theme=dark] .chip:hover { border-color:#9DB7EA; }
-    html[data-theme=dark] .chip.has { background:#EEF1FF; border-color:#EEF1FF; color:#060814; } html[data-theme=dark] .chip .ct:not(:empty) { background:#060814; color:#EEF1FF; }
-    html[data-theme=dark] .mn { background:#121938; box-shadow:0 0 0 1px #2A3663, 0 8px 24px rgba(0,0,0,.5); }
-    html[data-theme=dark] .mn label:hover, html[data-theme=dark] .srt .mn button:hover { background:#1A2247; }
-    html[data-theme=dark] .srt .mn button { color:#EEF1FF; } html[data-theme=dark] .mn label i { color:#A9B3D1; }
-    html[data-theme=dark] .cd { background:#0D1330; box-shadow:0 0 0 1px #1E2A5E, 0 4px 16px rgba(0,0,0,.45); }
-    html[data-theme=dark] .cd:hover { box-shadow:0 0 0 1px #5F74A8, 0 10px 30px rgba(37,99,235,.28); }
-    html[data-theme=dark] .mt b { color:#A9B3D1; }
-    html[data-theme=dark] .btn.ink { border-color:#EEF1FF; color:#EEF1FF; } html[data-theme=dark] .btn.ink:hover { background:#EEF1FF; color:#060814; }
-    html[data-theme=dark] .btn.red { border-color:#ff3d68; color:#ff3d68; } html[data-theme=dark] .btn.red:hover { background:#ff3d68; color:#fff; }
-    html[data-theme=dark] .more { background:#0D1330; border-color:#EEF1FF; color:#EEF1FF; } html[data-theme=dark] .more:hover { background:#EEF1FF; color:#060814; }
-    html[data-theme=dark] .none { color:#A9B3D1; }
-    html[data-theme=dark] .note { border-top-color:#2A3663; color:#A9B3D1; }
-    html[data-theme=dark] .ft { background:#0a0f24; box-shadow:0 -1px 0 #1E2A5E; }
+    /* menu links: a glass bubble slides to the link under the finger or mouse */
+    .nv { position:relative; gap:2px; }
+    .nv a { position:relative; z-index:1; padding:7px 14px; border-radius:18px; transition:color .2s; }
+    .nv a:hover { color:inherit; }
+    .lens { position:absolute; top:0; left:0; height:100%; width:0; border-radius:18px; pointer-events:none; opacity:0; z-index:0;
+      background:rgba(255,255,255,.55); box-shadow:inset 0 1px 1px rgba(255,255,255,1), inset 0 -1px 1px rgba(0,0,0,.05), 0 2px 10px rgba(0,0,0,.10);
+      transition:transform .42s cubic-bezier(.3,1.5,.45,1), width .42s cubic-bezier(.3,1.5,.45,1), opacity .2s, scale .2s; }
+    .lens.on { opacity:1; } .nv:active .lens { scale:1.08 .92; }
+    @media (prefers-reduced-motion: reduce) { .lens { transition:opacity .2s; } }
   </style>
 </head>
 <body>
@@ -195,8 +186,9 @@
       <a href="#" data-go="download">Downloads</a>
       <a href="#" data-go="case">Case studies</a>
       <a href="#" data-go="video">Videos</a>
+      <span class="lens" aria-hidden="true"></span>
     </nav>
-    <div class="rt"><button type="button" class="tsw" id="tsw" role="switch" aria-checked="false" aria-label="Dark background"><span class="tw l" aria-hidden="true">Light</span><span class="tk" aria-hidden="true"><i></i></span><span class="tw d" aria-hidden="true">Dark</span></button><a href="about.html"><span>Meet Ah Hock</span></a><a href="about.html" aria-label="Meet Ah Hock"><img src="assets/ah-hock-mark.jpg" alt=""></a></div>
+    <div class="rt"><a href="about.html"><span>Meet Ah Hock</span></a><a href="about.html" aria-label="Meet Ah Hock"><img src="assets/ah-hock-mark.jpg" alt=""></a></div>
   </div></header>
 
   <div class="bc"><div class="w"><span class="home"></span><span class="sep">›</span><span id="crumb">Everything</span></div></div>
@@ -553,23 +545,46 @@
   draw();
 })();
 </script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="58" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/>
+  <feImage id="lgmap" x="0" y="0" width="100" height="58" preserveAspectRatio="none" result="map"/>
+  <feDisplacementMap in="b" in2="map" scale="46" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feColorMatrix in="d" type="saturate" values="1.8"/>
+</filter></svg>
 <script>
 (function(){
-  var root=document.documentElement, sw=document.getElementById('tsw'); if(!sw) return;
-  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show(){ sw.setAttribute('aria-checked', root.getAttribute('data-theme')==='dark'?'true':'false'); }
-  function set(t){
-    var apply=function(){ root.setAttribute('data-theme', t); show(); try{ window.dispatchEvent(new CustomEvent('tis-theme',{detail:t})); }catch(e){} };
-    try{ localStorage.setItem('tis-theme', t); }catch(e){}
-    if(calm){ apply(); return; }
-    if(!document.startViewTransition){ root.classList.add('theming'); apply(); setTimeout(function(){ root.classList.remove('theming'); }, 520); return; }
-    var r=sw.querySelector('.tk').getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, R=Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
-    var vt=document.startViewTransition(apply);
-    vt.ready.then(function(){ root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)', 'circle('+R+'px at '+x+'px '+y+'px)']}, {duration:700, easing:'cubic-bezier(.4,0,.2,1)', pseudoElement:'::view-transition-new(root)'}); }).catch(function(){});
+  var bar=document.querySelector('.hd .w'), nv=document.querySelector('.nv'), lens=document.querySelector('.lens');
+  // the glass bubble under the menu link
+  if(nv && lens){
+    var go=function(a){ lens.style.width=a.offsetWidth+'px'; lens.style.transform='translateX('+a.offsetLeft+'px)'; lens.classList.add('on'); };
+    nv.querySelectorAll('a').forEach(function(a){ a.addEventListener('mouseenter', function(){ go(a); }); a.addEventListener('focus', function(){ go(a); }); });
+    nv.addEventListener('mouseleave', function(){ lens.classList.remove('on'); });
   }
-  sw.addEventListener('click', function(){ set(root.getAttribute('data-theme')==='dark'?'light':'dark'); });
-  addEventListener('pageshow', function(){ var t; try{ t=localStorage.getItem('tis-theme'); }catch(e){} if((t==='light'||t==='dark') && t!==root.getAttribute('data-theme')){ root.setAttribute('data-theme', t); } show(); });
-  show();
+  // the light that follows the mouse
+  bar.addEventListener('pointermove', function(ev){ var r=bar.getBoundingClientRect(); bar.style.setProperty('--mx', (ev.clientX-r.left)+'px'); bar.style.setProperty('--my', (ev.clientY-r.top)+'px'); });
+  // a deeper shadow once the page moves under the glass
+  var st=function(){ bar.classList.toggle('stuck', scrollY>8); }; addEventListener('scroll', st, {passive:true}); st();
+  // real refraction: only Chrome (and Edge) can bend what is behind a box; Safari and Firefox keep the frosted glass
+  var chromium=!!window.chrome && /Chrome\//.test(navigator.userAgent);
+  if(!chromium || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+  var f=document.getElementById('lgf'), img=document.getElementById('lgmap'), cv=document.createElement('canvas'), last='';
+  function build(){
+    var W=Math.round(bar.offsetWidth), H=Math.round(bar.offsetHeight); if(!W||!H) return;
+    if(W+'x'+H===last) return; last=W+'x'+H;
+    var R=H/2, B=Math.min(18, R), ctx, d, x, y, cx, vx, vy, len, t, m, i;
+    cv.width=W; cv.height=H; ctx=cv.getContext('2d'); d=ctx.createImageData(W,H);
+    for(y=0;y<H;y++) for(x=0;x<W;x++){
+      cx=Math.max(R, Math.min(W-R, x+.5)); vx=x+.5-cx; vy=y+.5-R; len=Math.hypot(vx,vy)||1;
+      t=1-(R-len)/B; m=t>0 ? Math.min(1,t)*Math.min(1,t) : 0;          // 0 inside, strongest at the rim
+      i=(y*W+x)*4; d.data[i]=128-127*m*vx/len; d.data[i+1]=128-127*m*vy/len; d.data[i+2]=128; d.data[i+3]=255;
+    }
+    ctx.putImageData(d,0,0);
+    [f,img].forEach(function(el){ el.setAttribute('width',W); el.setAttribute('height',H); });
+    img.setAttribute('href', cv.toDataURL());
+    bar.classList.add('refract');
+  }
+  build(); var rt; addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(build, 150); });
 })();
 </script>
 </body>
